@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ animal.name }}{% endblock %}
+{% block content %}
+    {% for photo in animal.photos.all %}
+        <img src="{{ photo.photo.url }}" width="200">
+    {% empty %}
+        <p>No photos yet</p>
+    {% endfor %}
+    <p>Name: {{ animal.name }}</p>
+    <p>Species: {{ animal.species }}</p>
+    <p>Breed: {{ animal.breed }}</p>
+    <p>Description: {{ animal.description }}</p>
+    <p>Age: {{ animal.age }}</p>
+    <p>Activity: {{ animal_activity_level }}</p>
+    <p>Kid-friendly: {{ animal_kids_friendly }}</p>
+    <p>Animal-friendly: {{ animal_animals_friendly }}</p>
+    <p>Match: {{ match }}%</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button name="action" value="no">❌</button>
+        <button name="action" value="yes">❤️</button>
+    </form>
+{% endblock %}

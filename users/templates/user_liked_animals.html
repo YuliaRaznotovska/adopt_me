@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Liked Animals{% endblock %}
+{% block content %}
+{% for animal in animals %}
+    <p><a href="{% url "animal_profile" animal.id %}"> {{ animal.name }} </a></p>
+    <p>Species: {{ animal.species }}</p>
+    <p>Breed: {{ animal.breed }}</p>
+    <p>Description: {{ animal.description }}</p>
+    <p>Age: {{ animal.age }}</p>
+   {% if animal.id in applied_animal_ids %}
+    <p>Application sent successfully!</p>
+    {% else %}
+     <form method="post" action="{% url 'apply_for_adoption' animal.id %}">
+            {% csrf_token %}
+            <button type="submit">Apply for adoption 🐾</button>
+        </form>
+    {% endif %}
+    <p>______________________________</p>
+{% empty %}
+    <p>No liked animals yet </p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Future Owner {{ user.first_name }}{% endblock %}
+{% block content %}
+<p>Profile</p>
+<p>Name: {{ user.first_name }} {{ user.last_name }}</p>
+<p>Location: {{ user_city }}, {{ user_country }}</p>
+<p>Email: {{ user.email }}</p>
+<p>Preferred Species: {{ preferred_species }}</p>
+<p>Preferred Age Min: {{ preferred_age_min }}</p>
+<p>Preferred Age Max: {{ preferred_age_max }}</p>
+<p>Preferred Activity Level: {{ preferred_activity_level }}</p>
+<p>Kids: {{ preferred_kids_friendly }}</p>
+<p>Other Animals: {{ preferred_kids_friendly }}</p>
+{% endblock %}

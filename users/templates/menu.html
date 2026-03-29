@@ -1,0 +1,22 @@
+<nav>
+    <ul>
+        <li><a href="{% url 'main' %}" class="btn">All Animals</a></li>
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'user_view' user.id %}" class="btn">My Profile</a></li>
+            {% if user.role == 'future_owner' %}
+                <li><a href="{% url 'edit_user' user.id %}" class="btn">Edit Profile</a></li>
+                <li><a href="{% url 'edit_user_preferences' user.id %}" class="btn">Edit Preferences</a></li>
+                <li><a href="{% url 'swipe_animals' %}" class="btn">Find Perfect Match</a></li>
+                <li><a href="{% url 'user_liked_animals' user.id %}" class="btn">Liked Animals</a></li>
+            {% elif user.role == 'curator' %}
+                <li><a href="{% url 'edit_user' user.id %}" class="btn">Edit Profile</a></li>
+                <li><a href="{% url 'create_animal_profile' user.id %}" class="btn">Register Animal</a></li>
+            {% endif %}
+            <li><a href="{% url 'delete_user' user.id %}" class="btn">Delete Profile</a></li>
+            <li><a href="{% url 'logout' %}" class="btn">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'register' %}" class="btn">Register</a></li>
+            <li><a href="{% url 'main' %}" class="btn">Visit as a Guest</a></li>
+        {% endif %}
+    </ul>
+</nav>

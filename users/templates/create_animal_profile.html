@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Register Animal{% endblock %}
+{% block content %}
+<form action="{% url 'create_animal_profile' user.id %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <label>Upload photo:</label>
+<input type="file" name="photo">
+    <input type="submit" value="Register Animal">
+    </form>
+{% endblock %}

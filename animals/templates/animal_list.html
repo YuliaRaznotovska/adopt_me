@@ -1,0 +1,25 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Animals</title>#}
+{#</head>#}
+{#<body>#}
+{% extends 'base.html' %}
+
+{% block title %}Animal List{% endblock %}
+{% block content %}
+    {% for animal in animals %}
+        {% for photo in animal.photos.all %}
+            <img src="{{ photo.photo.url }}" width="200">
+        {% empty %}
+            <p>No photos yet</p>
+        {% endfor %}
+        <p><a href="{% url "animal_profile" animal.id %}"> {{ animal.name }} </a></p>
+        <p>Species: {{ animal.species }}</p>
+        <p>Breed: {{ animal.breed }}</p>
+        <p>Description: {{ animal.description }}</p>
+        <p>Age: {{ animal.age }}</p>
+        <p>--------------------</p>
+    {% endfor %}
+{% endblock %}

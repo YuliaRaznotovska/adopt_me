@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Curator {{ user.first_name }}{% endblock %}
+{% block content %}
+<p>Profile</p>
+<p>Name: {{ user.first_name }} {{ user.last_name }}</p>
+<p>Email: {{ user.email }}</p>
+{% if user.role == 'curator' and request.user == user %}
+    <h3>Your Registered Animals:</h3>
+    {% for animal in registered_animals %}
+        <p>
+            <a href="{% url 'animal_profile' animal.id %}">
+                {{ animal.name }}
+            </a>
+        </p>
+    {% empty %}
+        <p>No animals yet</p>
+    {% endfor %}
+{% endif %}
+{% endblock %}
